@@ -404,3 +404,35 @@ footer strong {
 .sin-productos {
   color: var(--gris);
 }
+
+/* =============================================
+   NUEVO: lugar libre para el cartel "Powered by Netlify"
+   El cartel aparece fijo abajo a la derecha (unos 170 x 40 px).
+   Le dejamos ese rincón vacío para que no tape el botón de WhatsApp.
+   ============================================= */
+
+/* En la compu: el botón se corre a la izquierda del cartel */
+footer {
+  padding-right: 210px;
+}
+
+/* En el celu: el total arriba, el botón a todo el ancho
+   y abajo una franja libre donde queda el cartel */
+@media (max-width: 600px) {
+  body {
+    padding-bottom: 190px;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px 64px;
+  }
+
+  #btn-whatsapp {
+    width: 100%;
+    font-size: 17px;
+    padding: 14px;
+  }
+}
