@@ -1,0 +1,406 @@
+/* =============================================
+   KIOSCO EL TRIÁNGULO - ESTILOS
+   ============================================= */
+
+/* --- Los colores del club, todos juntos acá arriba ---
+   Si querés cambiar un color en toda la página, lo cambiás SOLO acá. */
+:root {
+  --azul: #111e6c;
+  --azul-claro: #2a3fb8;
+  --verde: #40721e;
+  --verde-claro: #e8f2df;
+  --amarillo: #d6dd6d;
+  --crema: #faf7f0;
+  --blanco: #ffffff;
+  --texto: #1d1d1d;
+  --gris: #6b6b6b;
+}
+
+/* Esto hace que los anchos se calculen "con todo incluido" (bordes y relleno).
+   Evita que las cajas se salgan de la pantalla. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--crema);
+  color: var(--texto);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 18px;
+  /* Lugar abajo para que el footer fijo no tape nada */
+  padding-bottom: 110px;
+}
+
+/* --- Carrito flotante (arriba a la derecha) --- */
+#carrito-flotante {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  background-color: var(--amarillo);
+  color: var(--azul);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Botón volver (arriba a la izquierda) --- */
+#btn-volver-global {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  background-color: var(--azul);
+  color: var(--blanco);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Encabezado: la "tribuna" verde de arriba --- */
+header {
+  text-align: center;
+  background-color: var(--verde);
+  color: var(--blanco);
+  padding: 60px 16px 28px;
+  border-radius: 0 0 28px 28px;
+}
+
+h1 {
+  font-family: "Honk", system-ui, sans-serif; /* CAMBIO: decía "sistem-ui" */
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  font-weight: normal;
+  margin: 0 0 8px;
+}
+
+header p {
+  font-size: 18px;
+  margin: 0 auto 8px;
+  max-width: 520px;
+}
+
+header label {
+  display: block;
+  font-weight: bold;
+  font-size: 17px;
+  margin: 18px auto 6px;
+  max-width: 520px;
+  text-align: left;
+}
+
+/* Las cajitas para escribir (nombre, buscador, dirección) */
+input[type="text"],
+input[type="search"],
+select {
+  width: 100%;
+  max-width: 520px;
+  padding: 12px 14px;
+  font-size: 17px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background-color: var(--blanco);
+  color: var(--texto);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--amarillo);
+}
+
+/* --- Botones Ofertas / Combos / Más vendidos --- */
+#navegacion-secciones {
+  display: flex;
+  gap: 10px;
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+#navegacion-secciones button {
+  flex: 1;
+  background-color: var(--amarillo);
+  color: var(--azul);
+  border: none;
+  padding: 14px 6px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+#navegacion-secciones button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* --- Lista de categorías (Bebidas, Almacén, etc.) --- */
+#lista-productos {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+details {
+  background-color: var(--blanco);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  padding: 4px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+summary {
+  color: var(--azul);
+  cursor: pointer;
+  padding: 14px 0;
+  list-style: none; /* saca el triangulito de siempre... */
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ...y le ponemos una flechita propia a la derecha */
+summary::after {
+  content: "▾";
+  float: right;
+  font-size: 22px;
+  transition: transform 0.2s;
+}
+
+details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+summary h2 {
+  display: inline;
+  margin: 0;
+  font-size: 22px;
+}
+
+/* Botones de subcategoría (Bebidas sin alcohol, Cigarros, etc.) */
+.btn-subcategoria {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background-color: var(--verde-claro);
+  color: var(--verde);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-subcategoria:last-child {
+  margin-bottom: 14px;
+}
+
+/* --- Pantallas de productos (Ofertas, Alfajores, etc.) --- */
+[id^="pantalla-"]:not(#pantalla-inicio) {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 70px 16px 0;
+}
+
+[id^="pantalla-"] > h2 {
+  color: var(--azul);
+  font-size: 28px;
+  margin: 0 0 16px;
+}
+
+/* Las tarjetas de productos, acomodadas en grilla.
+   En la compu entran varias por fila, en el celu 2. */
+[id^="contenedor-"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+/* --- Footer: la barra de abajo con el total --- */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background-color: var(--azul);
+  color: var(--blanco);
+  box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.2);
+}
+
+footer strong {
+  font-size: 24px;
+}
+
+#btn-whatsapp {
+  background-color: #25d366; /* el verde de WhatsApp */
+  color: var(--blanco);
+  border: none;
+  padding: 14px 20px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* --- Celulares (pantallas chicas) --- */
+@media (max-width: 600px) {
+  #navegacion-secciones button {
+    font-size: 15px;
+  }
+
+  footer {
+    padding: 12px 14px;
+  }
+
+  footer strong {
+    font-size: 20px;
+  }
+
+  #btn-whatsapp {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+}
+
+/* =============================================
+   NUEVO: tarjetas de productos, sabores, buscador y avisos
+   ============================================= */
+
+/* La grilla de resultados del buscador usa la misma que las categorías */
+.grilla-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+#resultados-busqueda {
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.tarjeta-producto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--blanco);
+  color: var(--texto);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tarjeta-producto h3 {
+  font-size: 16px;
+  margin: 8px 0 4px;
+}
+
+.tarjeta-producto .precio {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--azul);
+  margin: 0 0 10px;
+}
+
+/* El cuadrito de la foto: todas del mismo tamaño */
+.foto-producto {
+  width: 100%;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foto-producto img {
+  max-width: 100%;
+  max-height: 110px;
+  object-fit: contain;
+}
+
+/* El dibujito cuando falta la foto */
+.foto-respaldo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background-color: var(--verde-claro);
+  border-radius: 10px;
+}
+
+/* Los botoncitos de sabores */
+.variantes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.chip-variante {
+  background-color: var(--blanco);
+  color: var(--verde);
+  border: 2px solid var(--verde-claro);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chip-variante.elegido {
+  background-color: var(--verde);
+  border-color: var(--verde);
+  color: var(--blanco);
+}
+
+/* El botón de agregar, abajo de todo en la tarjeta */
+.btn-agregar-carrito {
+  margin-top: auto;
+  width: 100%;
+  background-color: var(--azul);
+  color: var(--blanco);
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Aviso de mayores de 18 */
+.aviso-18 {
+  background-color: #fff3cd;
+  color: #7a5a00;
+  font-weight: bold;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 0 0 16px;
+}
+
+.sin-productos {
+  color: var(--gris);
+}

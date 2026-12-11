@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiosco El Panchito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Honk&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="estilo-kiosco.css" />
+    <!-- NUEVO: estilos de las partes nuevas (cartel, delivery) -->
+    <link rel="stylesheet" href="delivery.css" />
+
+    <!-- CAMBIO: "defer" = el script espera a que la página esté armada -->
+    <script src="kiosco.js" defer></script>
+    <!-- NUEVO: lógica del delivery -->
+    <script src="delivery.js" defer></script>
+  </head>
+  <body>
+    <div id="carrito-flotante">
+      🛒 $
+      <span id="total-flotante">0</span>
+    </div>
+    <button id="btn-volver-global" style="display: none">
+      Volver al inicio
+    </button>
+
+    <div id="pantalla-inicio">
+      <header>
+        <h1>Kiosco El Panchito</h1>
+        <p>
+          Hacé tu pedido por la página y retiralo por el local o pedilo con
+          delivery
+        </p>
+
+        <!-- NUEVO: cartel del delivery -->
+        <p id="cartel-delivery">
+          🛵 ¡Hacemos delivery! Pedidos a partir de $20.000
+        </p>
+
+        <!-- CAMBIO: ahora puede ser retiro o delivery, así que la pregunta es más general -->
+        <label for="nombreCliente">¿A nombre de quién es el pedido?</label>
+        <input
+          type="text"
+          id="nombreCliente"
+          placeholder="EJ: Lalo Landa"
+          autocomplete="name"
+        />
+
+        <label for="buscador">Buscar productos</label>
+        <input type="search" id="buscador" placeholder="Buscar productos" />
+      </header>
+
+      <!-- NUEVO: acá aparecen los resultados del buscador -->
+      <div id="resultados-busqueda" hidden></div>
+
+      <nav id="navegacion-secciones">
+        <button id="btn-ofertas">Ofertas</button>
+        <button id="btn-combos">Combos</button>
+      </nav>
+
+      <main id="lista-productos">
+        <details>
+          <summary><h2>Bebidas</h2></summary>
+          <button id="btn-sin-alcohol" class="btn-subcategoria">
+            Bebidas sin alcohol
+          </button>
+          <button id="btn-con-alcohol" class="btn-subcategoria">
+            Bebidas con alcohol
+          </button>
+        </details>
+
+        <details>
+          <summary><h2>Almacén</h2></summary>
+          <button id="btn-comestibles" class="btn-subcategoria">
+            Comestibles (Fideos, Aceite y más)
+          </button>
+          <button id="btn-limpieza" class="btn-subcategoria">
+            Limpieza e Higiene
+          </button>
+        </details>
+
+        <details>
+          <summary><h2>Tabaquería</h2></summary>
+
+          <button id="btn-cigarros" class="btn-subcategoria">Cigarros</button>
+          <button id="btn-tabaco" class="btn-subcategoria">
+            Tabaco, sedas y encendedores
+          </button>
+        </details>
+
+        <details>
+          <summary><h2>Panadería</h2></summary>
+          <button id="btn-pan" class="btn-subcategoria">
+            Pan del día, facturas y más
+          </button>
+          <button id="btn-masas" class="btn-subcategoria">
+            Masas y Pre-pizzas
+          </button>
+        </details>
+
+        <details>
+          <summary><h2>Heladera y Freezer</h2></summary>
+
+          <button id="btn-fiambres" class="btn-subcategoria">Fiambres</button>
+          <button id="btn-lacteos" class="btn-subcategoria">Lácteos</button>
+          <button id="btn-congelados" class="btn-subcategoria">
+            Congelados
+          </button>
+        </details>
+
+        <details>
+          <summary><h2>Golosinas</h2></summary>
+
+          <button id="btn-chocolates" class="btn-subcategoria">
+            Chocolates y Bombones
+          </button>
+          <button id="btn-alfajores" class="btn-subcategoria">Alfajores</button>
+          <button id="btn-galletas" class="btn-subcategoria">
+            Galletas (dulces y saladas)
+          </button>
+          <button id="btn-varios" class="btn-subcategoria">Varios</button>
+        </details>
+
+        <!-- NUEVO: sección Snacks -->
+        <details>
+          <summary><h2>Snacks</h2></summary>
+
+          <button id="btn-papas" class="btn-subcategoria">
+            Papas fritas, palitos y chizitos
+          </button>
+          <button id="btn-mani" class="btn-subcategoria">
+            Maní, frutos secos y mix
+          </button>
+        </details>
+      </main>
+    </div>
+
+    <div id="pantalla-ofertas" style="display: none">
+      <h2>Ofertas de la semana</h2>
+
+      <div id="contenedor-ofertas"></div>
+    </div>
+    <div id="pantalla-combos" style="display: none">
+      <h2>Combos</h2>
+
+      <div id="contenedor-combos"></div>
+    </div>
+    <div id="pantalla-bebidas-sin" style="display: none">
+      <h2>Bebidas sin alcohol</h2>
+
+      <div id="contenedor-bebidas-sin"></div>
+    </div>
+    <div id="pantalla-bebidas-con" style="display: none">
+      <h2>Bebidas con alcohol</h2>
+      <p class="aviso-18">🔞 Venta solo a mayores de 18 años.</p>
+
+      <div id="contenedor-bebidas-con"></div>
+    </div>
+    <div id="pantalla-comestibles" style="display: none">
+      <h2>Comestibles</h2>
+
+      <div id="contenedor-comestibles"></div>
+    </div>
+    <div id="pantalla-limpieza" style="display: none">
+      <h2>Limpieza e Higiene</h2>
+
+      <div id="contenedor-limpieza"></div>
+    </div>
+    <div id="pantalla-cigarros" style="display: none">
+      <h2>Cigarros</h2>
+      <p class="aviso-18">🔞 Venta solo a mayores de 18 años.</p>
+
+      <div id="contenedor-cigarros"></div>
+    </div>
+    <div id="pantalla-tabaco" style="display: none">
+      <h2>Tabaco, sedas y encendedores</h2>
+      <p class="aviso-18">🔞 Venta solo a mayores de 18 años.</p>
+
+      <div id="contenedor-tabaco"></div>
+    </div>
+    <div id="pantalla-pan" style="display: none">
+      <h2>Pan del día, facturas y más</h2>
+
+      <div id="contenedor-pan"></div>
+    </div>
+    <div id="pantalla-masas" style="display: none">
+      <h2>Masas y Pre-pizzas</h2>
+
+      <div id="contenedor-masas"></div>
+    </div>
+    <div id="pantalla-fiambres" style="display: none">
+      <h2>Fiambres</h2>
+
+      <div id="contenedor-fiambres"></div>
+    </div>
+    <div id="pantalla-lacteos" style="display: none">
+      <h2>Lácteos</h2>
+
+      <div id="contenedor-lacteos"></div>
+    </div>
+    <div id="pantalla-congelados" style="display: none">
+      <h2>Congelados</h2>
+
+      <div id="contenedor-congelados"></div>
+    </div>
+    <div id="pantalla-chocolates" style="display: none">
+      <h2>Chocolates y Bombones</h2>
+
+      <div id="contenedor-chocolates"></div>
+    </div>
+    <div id="pantalla-alfajores" style="display: none">
+      <h2>Alfajores</h2>
+
+      <div id="contenedor-alfajores"></div>
+    </div>
+    <div id="pantalla-galletas" style="display: none">
+      <h2>Galletas (dulces y saladas)</h2>
+
+      <div id="contenedor-galletas"></div>
+    </div>
+    <div id="pantalla-varios" style="display: none">
+      <h2>Varios</h2>
+
+      <div id="contenedor-varios"></div>
+    </div>
+    <!-- NUEVO: pantallas de Snacks -->
+    <div id="pantalla-papas" style="display: none">
+      <h2>Papas fritas, palitos y chizitos</h2>
+
+      <div id="contenedor-papas"></div>
+    </div>
+    <div id="pantalla-mani" style="display: none">
+      <h2>Maní, frutos secos y mix</h2>
+
+      <div id="contenedor-mani"></div>
+    </div>
+
+    <!-- NUEVO: acá kiosco.js muestra la lista de lo que agregaste -->
+    <section id="resumen-pedido"></section>
+
+    <!-- NUEVO: cómo recibe el pedido el cliente -->
+    <section id="seccion-entrega">
+      <h2>¿Cómo querés recibir tu pedido?</h2>
+
+      <label class="opcion-entrega">
+        <input type="radio" name="tipoEntrega" value="retiro" checked />
+        Retiro en el local
+      </label>
+      <label class="opcion-entrega">
+        <input type="radio" name="tipoEntrega" value="delivery" />
+        Delivery (desde $20.000)
+      </label>
+
+      <!-- Esto solo aparece si eligen "Delivery" -->
+      <div id="campos-delivery" hidden>
+        <label for="direccion">Dirección</label>
+        <input
+          type="text"
+          id="direccion"
+          placeholder="EJ: Av. Siempre Viva 742"
+          autocomplete="street-address"
+        />
+
+        <label for="referencia">Entre calles / referencia (opcional)</label>
+        <input
+          type="text"
+          id="referencia"
+          placeholder="EJ: Casa de rejas verdes, timbre 2"
+        />
+
+        <label for="formaPago">¿Cómo pagás?</label>
+        <select id="formaPago">
+          <option value="Efectivo">Efectivo</option>
+          <option value="Transferencia">Transferencia</option>
+        </select>
+
+        <p id="aviso-minimo"></p>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <span>Total a pagar: </span>
+        <strong>$<span id="total-pedido">0</span></strong>
+      </div>
+
+      <button type="button" id="btn-whatsapp">Pedir por WhatsApp</button>
+    </footer>
+  </body>
+</html>

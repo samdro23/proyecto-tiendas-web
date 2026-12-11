@@ -1,0 +1,109 @@
+/* ===== Estilos de las partes nuevas (delivery) ===== */
+
+/* Cartel de "hacemos delivery" */
+#cartel-delivery {
+  background: #ffd60a;
+  color: #1d1d1d;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 12px auto;
+}
+
+/* Caja de "¿Cómo querés recibir tu pedido?" */
+#seccion-entrega {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 16px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#seccion-entrega h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: #111e6c;
+}
+
+#campos-delivery input,
+#campos-delivery select {
+  border: 2px solid #ddd;
+}
+
+.opcion-entrega {
+  display: block;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+#campos-delivery label {
+  display: block;
+  margin-top: 10px;
+}
+
+#campos-delivery input,
+#campos-delivery select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  font-size: 1rem;
+}
+
+/* El aviso de "te faltan $..." */
+.aviso-falta {
+  color: #c1121f;
+  font-weight: bold;
+}
+
+.aviso-ok {
+  color: #2b9348;
+  font-weight: bold;
+}
+
+/* ===== NUEVO: lista "Tu pedido" ===== */
+#resumen-pedido {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 16px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#resumen-pedido h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: #111e6c;
+}
+
+#resumen-pedido ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#resumen-pedido li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+#resumen-pedido li span {
+  flex: 1;
+}
+
+.btn-quitar,
+.btn-sumar {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #111e6c;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
